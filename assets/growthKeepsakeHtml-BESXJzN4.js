@@ -1,29 +1,29 @@
-import{Dt as e,Ot as t,f as n,ft as r,r as i}from"./index-Cnf1QFQk.js";import{r as a,t as o}from"./decodableBooks-BH7APAXi.js";import{n as s,t as c}from"./bedtimeBooks-H5urbKrV.js";import{r as l,t as u}from"./englishReaders-Cp_l_sge.js";import{t as d}from"./stories-BRkEmsCe.js";var f={1:{label:`L1 萌芽`,cls:`bg-mint-200/90 border-mint-500/60 text-mint-700`},2:{label:`L2 起步`,cls:`bg-sky-200/90 border-sky-400/70 text-sky-700`},3:{label:`L3 自主`,cls:`bg-plum-200/90 border-plum-400/70 text-plum-700`}},p=[...o.map(e=>{let t=f[e.tier];return{id:`dec:${e.id}`,kind:`decodable`,kindLabel:`自己读绘本`,tierLabel:t.label,tierClass:t.cls,title:e.title,subtitle:e.subtitle,coverUrl:a(e),tone:e.tone,routePath:`/stories?tab=decodable&book=${encodeURIComponent(e.id)}`,isCompleted:t=>(t.decodableBooksCompleted??[]).includes(e.id),matchClips:t=>t.filter(t=>t.title.includes(e.title))}}),...c.map(e=>{let t=f[e.level===1?1:2];return{id:`bed:${e.id}`,kind:`bedtime`,kindLabel:`晚安纯绘本`,tierLabel:t.label,tierClass:t.cls,title:e.title,subtitle:e.subtitle,coverUrl:s(e.id),tone:e.tone,routePath:`/stories?tab=bedtime&book=${encodeURIComponent(e.id)}`,isCompleted:t=>(t.storiesCompleted??[]).includes(`bedtime:${e.id}`),matchClips:t=>t.filter(t=>t.title.includes(e.title))}}),...u.map(e=>{let t=f[e.tier];return{id:`en:${e.id}`,kind:`english`,kindLabel:`英语 CVC 读本`,tierLabel:t.label,tierClass:t.cls,title:e.title,subtitle:e.zhTitle,coverUrl:l(e),tone:e.tone,routePath:`/english?mode=books&book=${encodeURIComponent(e.id)}`,isCompleted:t=>(t.englishReadersCompleted??[]).includes(e.id),matchClips:t=>t.filter(t=>t.title.includes(e.title)||t.title.includes(e.zhTitle))}}),...d.map(e=>{let t=f[2];return{id:`st:${e.id}`,kind:`theater`,kindLabel:`互动绘本剧场`,tierLabel:t.label,tierClass:t.cls,title:e.title,subtitle:e.subjectTag,tone:e.tone,routePath:`/stories?tab=theater&book=${encodeURIComponent(e.id)}`,isCompleted:t=>(t.storiesCompleted??[]).includes(e.id),matchClips:t=>t.filter(t=>t.title.includes(e.title))}})];function m(e){return e.replace(/&/g,`&amp;`).replace(/</g,`&lt;`).replace(/>/g,`&gt;`).replace(/"/g,`&quot;`)}function h(e){let t=new Date(e);return`${t.getMonth()+1}/${t.getDate()}`}var g={body_mind:{bar:`#4fa37a`,bg:`#eff9f3`,border:`#b4dfc7`,text:`#246847`},life_habit:{bar:`#d4942a`,bg:`#fff8ea`,border:`#edd09a`,text:`#8a5912`},social_lang:{bar:`#8f69b8`,bg:`#f7f2fc`,border:`#d8c5ec`,text:`#57367a`},study_ready:{bar:`#4a8ec2`,bg:`#eff6fc`,border:`#b8d7f0`,text:`#235a87`}};function _(a){let{profile:o,ageBand:s,artworks:c,voiceClips:l,autoPrint:u=!0}=a,d=o.realName?.trim()||o.name||`宝贝`,f=e(s),_=t(),v=r(o,s),y=v.pillars.map(e=>{let t=g[e.meta.id]??g.study_ready,n=Math.max(0,Math.min(100,e.score));return`
+import{Dt as e,Ot as t,f as n,ft as r,r as i}from"./index-6FVt8WWq.js";import{r as a,t as o}from"./decodableBooks-BH7APAXi.js";import{n as s,t as c}from"./bedtimeBooks-H5urbKrV.js";import{r as l,t as u}from"./englishReaders-Cp_l_sge.js";import{n as d,t as f}from"./stories-E-mipoMn.js";var p={1:{label:`L1 萌芽`,cls:`bg-mint-200/90 border-mint-500/60 text-mint-700`},2:{label:`L2 起步`,cls:`bg-sky-200/90 border-sky-400/70 text-sky-700`},3:{label:`L3 自主`,cls:`bg-plum-200/90 border-plum-400/70 text-plum-700`}},m=[...o.map(e=>{let t=p[e.tier];return{id:`dec:${e.id}`,kind:`decodable`,kindLabel:`自己读绘本`,tierLabel:t.label,tierClass:t.cls,title:e.title,subtitle:e.subtitle,seriesTag:e.seriesTag,coverUrl:a(e),tone:e.tone,routePath:`/stories?tab=decodable&book=${encodeURIComponent(e.id)}`,isCompleted:t=>(t.decodableBooksCompleted??[]).includes(e.id),matchClips:t=>t.filter(t=>t.title.includes(e.title))}}),...c.map(e=>{let t=p[e.level===1?1:2];return{id:`bed:${e.id}`,kind:`bedtime`,kindLabel:`晚安纯绘本`,tierLabel:t.label,tierClass:t.cls,title:e.title,subtitle:e.subtitle,seriesTag:e.seriesTag,coverUrl:s(e.id),tone:e.tone,routePath:`/stories?tab=bedtime&book=${encodeURIComponent(e.id)}`,isCompleted:t=>(t.storiesCompleted??[]).includes(`bedtime:${e.id}`),matchClips:t=>t.filter(t=>t.title.includes(e.title))}}),...u.map(e=>{let t=p[e.tier];return{id:`en:${e.id}`,kind:`english`,kindLabel:`英语 CVC 读本`,tierLabel:t.label,tierClass:t.cls,title:e.title,subtitle:e.zhTitle,seriesTag:e.seriesTag,coverUrl:l(e),tone:e.tone,routePath:`/english?mode=books&book=${encodeURIComponent(e.id)}`,isCompleted:t=>(t.englishReadersCompleted??[]).includes(e.id),matchClips:t=>t.filter(t=>t.title.includes(e.title)||t.title.includes(e.zhTitle))}}),...f.map((e,t)=>{let n=p[t<4?2:3];return{id:`st:${e.id}`,kind:`theater`,kindLabel:`互动绘本剧场`,tierLabel:n.label,tierClass:n.cls,title:e.title,subtitle:e.subjectTag,coverUrl:d(e.id),tone:e.tone,routePath:`/stories?tab=theater&book=${encodeURIComponent(e.id)}`,isCompleted:t=>(t.storiesCompleted??[]).includes(e.id),matchClips:t=>t.filter(t=>t.title.includes(e.title))}})];function h(e){return e.replace(/&/g,`&amp;`).replace(/</g,`&lt;`).replace(/>/g,`&gt;`).replace(/"/g,`&quot;`)}function g(e){let t=new Date(e);return`${t.getMonth()+1}/${t.getDate()}`}var _={body_mind:{bar:`#4fa37a`,bg:`#eff9f3`,border:`#b4dfc7`,text:`#246847`},life_habit:{bar:`#d4942a`,bg:`#fff8ea`,border:`#edd09a`,text:`#8a5912`},social_lang:{bar:`#8f69b8`,bg:`#f7f2fc`,border:`#d8c5ec`,text:`#57367a`},study_ready:{bar:`#4a8ec2`,bg:`#eff6fc`,border:`#b8d7f0`,text:`#235a87`}};function v(a){let{profile:o,ageBand:s,artworks:c,voiceClips:l,autoPrint:u=!0}=a,d=o.realName?.trim()||o.name||`宝贝`,f=e(s),p=t(),v=r(o,s),y=v.pillars.map(e=>{let t=_[e.meta.id]??_.study_ready,n=Math.max(0,Math.min(100,e.score));return`
       <div class="pillar-card" style="background:${t.bg};border-color:${t.border};">
         <div class="pillar-top">
-          <span class="pillar-name" style="color:${t.text};">${m(e.meta.title)}</span>
+          <span class="pillar-name" style="color:${t.text};">${h(e.meta.title)}</span>
           <span class="pillar-stat" style="color:${t.text};">${n}% · 稳固 ${e.solidCount}/${e.totalFocusCount}</span>
         </div>
         <div class="bar-track"><div class="bar-fill" style="width:${Math.max(4,n)}%;background:${t.bar};"></div></div>
-        <div class="pillar-sub">${m(e.meta.subtitle)}</div>
+        <div class="pillar-sub">${h(e.meta.subtitle)}</div>
       </div>`}).join(``),b=[...v.focusNodes].sort((e,t)=>t.score-e.score).slice(0,2).map(e=>`${e.title}（${e.score}%）`),x=v.nextFocusNode,S=[];for(let e of c.slice(0,4)){let t=e.kind===`name`?`我的名字`:e.kind===`english`?`英语四线格`:e.kind===`digit`?`数字日字格`:e.kind===`pinyin`?`拼音四线格`:`亲手真迹`;S.push(`
       <div class="art-frame">
         <div class="art-img-box">
-          <img src="${m(e.dataUrl)}" alt="${m(e.label)}" />
+          <img src="${h(e.dataUrl)}" alt="${h(e.label)}" />
         </div>
         <div class="art-cap">
-          <span class="art-lbl">${m(e.label)}</span>
-          <span class="art-meta">${m(t)} · ${h(e.createdAt)}</span>
+          <span class="art-lbl">${h(e.label)}</span>
+          <span class="art-meta">${h(t)} · ${g(e.createdAt)}</span>
         </div>
       </div>`)}if(S.length<4){let e=new Set(c.slice(0,4).map(e=>e.label)),t=[];for(let n of[...o.realName?.trim()||``])/\p{Script=Han}/u.test(n)&&!e.has(n)&&(e.add(n),t.push({ch:n,tag:`姓名印记`}));for(let n of[...o.hanziWritten??[]].reverse())e.has(n)||(e.add(n),t.push({ch:n,tag:`已描好`}));for(let n of[...o.englishWritten??[]].reverse())e.has(n)||(e.add(n),t.push({ch:n,tag:`ABC描红`}));for(;S.length<4&&t.length>0;){let e=t.shift();S.push(`
         <div class="art-frame">
           <div class="art-tzg-fallback">
-            <span class="art-tzg-char">${m(e.ch)}</span>
+            <span class="art-tzg-char">${h(e.ch)}</span>
             <span class="art-seal">优</span>
           </div>
           <div class="art-cap">
-            <span class="art-lbl">${m(e.ch)}</span>
-            <span class="art-meta">${m(e.tag)}</span>
+            <span class="art-lbl">${h(e.ch)}</span>
+            <span class="art-meta">${h(e.tag)}</span>
           </div>
         </div>`)}for(;S.length<4;)S.push(`
         <div class="art-frame art-frame--empty">
@@ -34,20 +34,20 @@ import{Dt as e,Ot as t,f as n,ft as r,r as i}from"./index-Cnf1QFQk.js";import{r 
             <span class="art-lbl">小小书法位</span>
             <span class="art-meta">写字乐园自动收录</span>
           </div>
-        </div>`)}let C=p.map(e=>{let t=e.matchClips(l);return{book:e,completed:e.isCompleted(o)||t.length>0,voiced:t.length>0}}),w=C.filter(e=>e.completed).length,T=l.length,E=[...C.filter(e=>e.voiced),...C.filter(e=>e.completed&&!e.voiced)].slice(0,5),D=E.length?E.map(e=>`
+        </div>`)}let C=m.map(e=>{let t=e.matchClips(l);return{book:e,completed:e.isCompleted(o)||t.length>0,voiced:t.length>0}}),w=C.filter(e=>e.completed).length,T=l.length,E=[...C.filter(e=>e.voiced),...C.filter(e=>e.completed&&!e.voiced)].slice(0,5),D=E.length?E.map(e=>`
           <div class="book-pill ${e.voiced?`book-pill--voiced`:``}">
-            <span class="bp-title">《${m(e.book.title)}》</span>
+            <span class="bp-title">《${h(e.book.title)}》</span>
             <span class="bp-tag">${e.voiced?`已录童声`:`已读完`}</span>
           </div>`).join(``):`<div class="empty-note">去绘本剧场读完第一本故事或录下复述童声，这里就会摆满小书架啦！</div>`,O=i(o.poemsLearned??[]),k=O.filter(e=>e.isLit).length,A=O.map(e=>{let t=e.unlockedPoems.slice(0,2).map(e=>`《${e.title}》`).join(` `);return`
       <div class="season-row ${e.isLit?`season-row--lit`:``}">
-        <span class="sr-badge">${m(e.def.windowLabel)}</span>
-        <span class="sr-txt">${e.isLit?m(t):`静待点亮诗窗`}</span>
+        <span class="sr-badge">${h(e.def.windowLabel)}</span>
+        <span class="sr-txt">${e.isLit?h(t):`静待点亮诗窗`}</span>
         <span class="sr-cnt">${e.unlockedPoems.length}/${e.allPoems.length}</span>
       </div>`}).join(``);return`<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8" />
-<title>${m(n)} · 童年成长纪念册 - ${m(d)}</title>
+<title>${h(n)} · 童年成长纪念册 - ${h(d)}</title>
 <style>
   @page { size: A4 portrait; margin: 9mm 10mm; }
   * { box-sizing: border-box; }
@@ -244,13 +244,13 @@ import{Dt as e,Ot as t,f as n,ft as r,r as i}from"./index-Cnf1QFQk.js";import{r 
   <div class="page">
     <div class="masthead">
       <div class="mast-left">
-        <h1>${m(n)} · 童年成长纪念册</h1>
+        <h1>${h(n)} · 童年成长纪念册</h1>
         <p class="sub">魔法树屋成长博物馆家庭季刊 · 用亲手真迹、原声绘本与科学图谱留住 3~7 岁珍贵童年</p>
       </div>
       <div class="mast-right">
         <div class="kid-chip">
-          <div class="kname">${m(d)}</div>
-          <div class="kmeta">${m(f.shortLabel)} · ${m(_)}</div>
+          <div class="kname">${h(d)}</div>
+          <div class="kmeta">${h(f.shortLabel)} · ${h(p)}</div>
         </div>
         <div class="stamp">树屋<br />珍藏</div>
       </div>
@@ -262,7 +262,7 @@ import{Dt as e,Ot as t,f as n,ft as r,r as i}from"./index-Cnf1QFQk.js";import{r 
         <div class="kpi-lbl">能力图谱综合准备度</div>
       </div>
       <div class="kpi-box">
-        <div class="kpi-val">${w}/${p.length} 册</div>
+        <div class="kpi-val">${w}/${m.length} 册</div>
         <div class="kpi-lbl">已读绘本（含 ${T} 段原声）</div>
       </div>
       <div class="kpi-box">
@@ -282,8 +282,8 @@ import{Dt as e,Ot as t,f as n,ft as r,r as i}from"./index-Cnf1QFQk.js";import{r 
       </div>
       <div class="pillar-grid">${y}</div>
       <div class="focus-note">
-        <b>亮眼优势：</b>${m(b.join(`、`)||`好奇心满满，正在快乐启蒙中`)}。
-        <b>下阶段温柔陪伴建议：</b>优先陪孩子多玩「${m(x.title)}」（${m(x.guideRef)}），每天 5~10 分钟游戏化浸润最有效。
+        <b>亮眼优势：</b>${h(b.join(`、`)||`好奇心满满，正在快乐启蒙中`)}。
+        <b>下阶段温柔陪伴建议：</b>优先陪孩子多玩「${h(x.title)}」（${h(x.guideRef)}），每天 5~10 分钟游戏化浸润最有效。
       </div>
     </section>
 
@@ -323,10 +323,10 @@ import{Dt as e,Ot as t,f as n,ft as r,r as i}from"./index-Cnf1QFQk.js";import{r 
     </div>
 
     <div class="ftr">
-      <span>${m(n)}（mgis.top）· 100% 本地隐私零上传生成</span>
+      <span>${h(n)}（mgis.top）· 100% 本地隐私零上传生成</span>
       <span>线上 10 分钟启发兴趣 · 线下 20 分钟温暖陪伴</span>
     </div>
   </div>
   ${u?`<script>window.addEventListener('load', () => setTimeout(() => window.print(), 260))<\\/script>`:``}
 </body>
-</html>`}function v(e,t){let n=window.open(``,`_blank`,`width=900,height=1140`);if(n)return n.document.open(),n.document.write(e),n.document.close(),`window`;let r=document.createElement(`iframe`);r.setAttribute(`aria-hidden`,`true`),r.style.cssText=`position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden;`,document.body.appendChild(r);let i=r.contentDocument,a=r.contentWindow;return!i||!a?(r.remove(),`failed`):(i.open(),i.write(t),i.close(),a.addEventListener(`afterprint`,()=>{window.setTimeout(()=>r.remove(),500)},{once:!0}),window.setTimeout(()=>{try{a.focus(),a.print()}catch{}window.setTimeout(()=>r.remove(),3e4)},200),`iframe`)}export{v as n,p as r,_ as t};
+</html>`}function y(e,t){let n=window.open(``,`_blank`,`width=900,height=1140`);if(n)return n.document.open(),n.document.write(e),n.document.close(),`window`;let r=document.createElement(`iframe`);r.setAttribute(`aria-hidden`,`true`),r.style.cssText=`position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden;`,document.body.appendChild(r);let i=r.contentDocument,a=r.contentWindow;return!i||!a?(r.remove(),`failed`):(i.open(),i.write(t),i.close(),a.addEventListener(`afterprint`,()=>{window.setTimeout(()=>r.remove(),500)},{once:!0}),window.setTimeout(()=>{try{a.focus(),a.print()}catch{}window.setTimeout(()=>r.remove(),3e4)},200),`iframe`)}export{y as n,m as r,v as t};
