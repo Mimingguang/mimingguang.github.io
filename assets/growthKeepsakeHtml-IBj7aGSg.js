@@ -1,0 +1,332 @@
+import{t as e}from"./brand-c6a0G0sN.js";import{n as t,t as n}from"./growthMuseum-DRDsaOb5.js";import{j as r}from"./index-aycr7RZz.js";import{a as i,o as a}from"./types-BMkRIkTq.js";function o(e){return e.replace(/&/g,`&amp;`).replace(/</g,`&lt;`).replace(/>/g,`&gt;`).replace(/"/g,`&quot;`)}function s(e){let t=new Date(e);return`${t.getMonth()+1}/${t.getDate()}`}var c={body_mind:{bar:`#4fa37a`,bg:`#eff9f3`,border:`#b4dfc7`,text:`#246847`},life_habit:{bar:`#d4942a`,bg:`#fff8ea`,border:`#edd09a`,text:`#8a5912`},social_lang:{bar:`#8f69b8`,bg:`#f7f2fc`,border:`#d8c5ec`,text:`#57367a`},study_ready:{bar:`#4a8ec2`,bg:`#eff6fc`,border:`#b8d7f0`,text:`#235a87`}};function l(l){let{profile:u,ageBand:d,artworks:f,voiceClips:p,autoPrint:m=!0}=l,h=u.realName?.trim()||u.name||`宝贝`,g=i(d),_=a(),v=r(u,d),y=v.pillars.map(e=>{let t=c[e.meta.id]??c.study_ready,n=Math.max(0,Math.min(100,e.score));return`
+      <div class="pillar-card" style="background:${t.bg};border-color:${t.border};">
+        <div class="pillar-top">
+          <span class="pillar-name" style="color:${t.text};">${o(e.meta.title)}</span>
+          <span class="pillar-stat" style="color:${t.text};">${n}% · 稳固 ${e.solidCount}/${e.totalFocusCount}</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:${Math.max(4,n)}%;background:${t.bar};"></div></div>
+        <div class="pillar-sub">${o(e.meta.subtitle)}</div>
+      </div>`}).join(``),b=[...v.focusNodes].sort((e,t)=>t.score-e.score).slice(0,2).map(e=>`${e.title}（${e.score}%）`),x=v.nextFocusNode,S=[];for(let e of f.slice(0,4)){let t=e.kind===`name`?`我的名字`:e.kind===`english`?`英语四线格`:e.kind===`digit`?`数字日字格`:e.kind===`pinyin`?`拼音四线格`:`亲手真迹`;S.push(`
+      <div class="art-frame">
+        <div class="art-img-box">
+          <img src="${o(e.dataUrl)}" alt="${o(e.label)}" />
+        </div>
+        <div class="art-cap">
+          <span class="art-lbl">${o(e.label)}</span>
+          <span class="art-meta">${o(t)} · ${s(e.createdAt)}</span>
+        </div>
+      </div>`)}if(S.length<4){let e=new Set(f.slice(0,4).map(e=>e.label)),t=[];for(let n of[...u.realName?.trim()||``])/\p{Script=Han}/u.test(n)&&!e.has(n)&&(e.add(n),t.push({ch:n,tag:`姓名印记`}));for(let n of[...u.hanziWritten??[]].reverse())e.has(n)||(e.add(n),t.push({ch:n,tag:`已描好`}));for(let n of[...u.englishWritten??[]].reverse())e.has(n)||(e.add(n),t.push({ch:n,tag:`ABC描红`}));for(;S.length<4&&t.length>0;){let e=t.shift();S.push(`
+        <div class="art-frame">
+          <div class="art-tzg-fallback">
+            <span class="art-tzg-char">${o(e.ch)}</span>
+            <span class="art-seal">优</span>
+          </div>
+          <div class="art-cap">
+            <span class="art-lbl">${o(e.ch)}</span>
+            <span class="art-meta">${o(e.tag)}</span>
+          </div>
+        </div>`)}for(;S.length<4;)S.push(`
+        <div class="art-frame art-frame--empty">
+          <div class="art-tzg-fallback art-tzg-fallback--blank">
+            <span class="art-blank-tip">待装裱</span>
+          </div>
+          <div class="art-cap">
+            <span class="art-lbl">小小书法位</span>
+            <span class="art-meta">写字乐园自动收录</span>
+          </div>
+        </div>`)}let C=n.map(e=>{let t=e.matchClips(p);return{book:e,completed:e.isCompleted(u)||t.length>0,voiced:t.length>0}}),w=C.filter(e=>e.completed).length,T=p.length,E=[...C.filter(e=>e.voiced),...C.filter(e=>e.completed&&!e.voiced)].slice(0,5),D=E.length?E.map(e=>`
+          <div class="book-pill ${e.voiced?`book-pill--voiced`:``}">
+            <span class="bp-title">《${o(e.book.title)}》</span>
+            <span class="bp-tag">${e.voiced?`已录童声`:`已读完`}</span>
+          </div>`).join(``):`<div class="empty-note">去绘本剧场读完第一本故事或录下复述童声，这里就会摆满小书架啦！</div>`,O=t(u.poemsLearned??[]),k=O.filter(e=>e.isLit).length,A=O.map(e=>{let t=e.unlockedPoems.slice(0,2).map(e=>`《${e.title}》`).join(` `);return`
+      <div class="season-row ${e.isLit?`season-row--lit`:``}">
+        <span class="sr-badge">${o(e.def.windowLabel)}</span>
+        <span class="sr-txt">${e.isLit?o(t):`静待点亮诗窗`}</span>
+        <span class="sr-cnt">${e.unlockedPoems.length}/${e.allPoems.length}</span>
+      </div>`}).join(``);return`<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>${o(e)} · 童年成长纪念册 - ${o(h)}</title>
+<style>
+  @page { size: A4 portrait; margin: 9mm 10mm; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: #fff; color: #3c2919;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .page {
+    width: 190mm; max-width: 100%;
+    height: 279mm; margin: 0 auto;
+    padding: 3.5mm 4mm;
+    border: 1.8px solid #d7b17c;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #fffdf7 0%, #ffffff 24%, #fffef9 100%);
+    display: flex; flex-direction: column; gap: 3.2mm;
+    overflow: hidden;
+  }
+  .masthead {
+    display: flex; align-items: center; justify-content: space-between; gap: 4mm;
+    border-bottom: 2px solid #d4a46a; padding-bottom: 2.8mm;
+  }
+  .mast-left h1 {
+    margin: 0; font-size: 17pt; color: #4c3119; letter-spacing: 0.5px;
+  }
+  .mast-left .sub {
+    margin: 1mm 0 0; font-size: 8.8pt; color: #7a6045;
+  }
+  .mast-right {
+    display: flex; align-items: center; gap: 2.5mm; text-align: right;
+  }
+  .kid-chip {
+    background: #fff4d8; border: 1.4px solid #dfb15d; border-radius: 10px;
+    padding: 1.6mm 3.2mm; line-height: 1.38;
+  }
+  .kid-chip .kname { font-size: 11.5pt; font-weight: 800; color: #4c3119; }
+  .kid-chip .kmeta { font-size: 8pt; color: #7b6043; }
+  .stamp {
+    width: 14mm; height: 14mm; border-radius: 8px;
+    border: 1.8px solid #cc523b; color: #cc523b;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    font-family: "KaiTi", "STKaiti", serif; font-size: 8.5pt; font-weight: 800; line-height: 1.15;
+    transform: rotate(-5deg); flex-shrink: 0;
+  }
+
+  .kpi-strip {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5mm;
+  }
+  .kpi-box {
+    border: 1.2px solid #e5d2b3; border-radius: 8px; background: #fffbf2;
+    padding: 1.8mm 2.5mm; text-align: center;
+  }
+  .kpi-val { font-size: 13pt; font-weight: 800; color: #4e321a; line-height: 1.15; }
+  .kpi-lbl { font-size: 7.8pt; color: #7e664b; margin-top: 0.6mm; }
+
+  .sec {
+    border: 1.2px solid #e4d2b4; border-radius: 10px; background: #ffffff;
+    padding: 2.6mm 3.2mm; display: flex; flex-direction: column; gap: 2mm;
+  }
+  .sec-hd {
+    display: flex; align-items: center; justify-content: space-between; gap: 3mm;
+  }
+  .sec-title { font-size: 10.5pt; font-weight: 800; color: #4c3119; }
+  .sec-badge {
+    font-size: 7.8pt; padding: 0.5mm 2.2mm; border-radius: 999px;
+    background: #edf7f1; border: 1px solid #9bd1b2; color: #246847; font-weight: 700;
+  }
+
+  .pillar-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.2mm;
+  }
+  .pillar-card {
+    border: 1.1px solid #e3d1b3; border-radius: 8px; padding: 2mm 2.6mm;
+  }
+  .pillar-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 8.6pt; font-weight: 800; }
+  .pillar-stat { font-size: 8pt; font-weight: 700; }
+  .bar-track {
+    height: 6px; border-radius: 999px; background: rgba(255,255,255,0.85);
+    border: 0.8px solid rgba(120,90,55,0.18); overflow: hidden; margin: 1.3mm 0 1mm;
+  }
+  .bar-fill { height: 100%; border-radius: 999px; }
+  .pillar-sub { font-size: 7.4pt; color: #6f583f; }
+  .focus-note {
+    font-size: 8pt; color: #5c442c; background: #fff9eb; border: 1px dashed #dfbe84;
+    border-radius: 7px; padding: 1.4mm 2.6mm; line-height: 1.4;
+  }
+
+  .art-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.6mm;
+  }
+  .art-frame {
+    border: 1.2px solid #dfcca9; border-radius: 9px; background: #fffdf8;
+    padding: 1.8mm; display: flex; flex-direction: column; align-items: center; gap: 1.3mm;
+  }
+  .art-frame--empty { border-style: dashed; background: #fcfaf4; }
+  .art-img-box {
+    width: 100%; aspect-ratio: 1 / 1; border-radius: 6px; overflow: hidden;
+    border: 1px solid #e7d5b5; background: #fffbf0;
+  }
+  .art-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .art-tzg-fallback {
+    width: 100%; aspect-ratio: 1 / 1; border-radius: 6px; position: relative;
+    border: 1.2px solid rgba(214, 128, 102, 0.55); background: #fffbf0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .art-tzg-fallback::before {
+    content: ""; position: absolute; left: 50%; top: 0; bottom: 0;
+    border-left: 0.8px dashed rgba(214, 128, 102, 0.35);
+  }
+  .art-tzg-fallback::after {
+    content: ""; position: absolute; top: 50%; left: 0; right: 0;
+    border-top: 0.8px dashed rgba(214, 128, 102, 0.35);
+  }
+  .art-tzg-fallback--blank { border-style: dashed; border-color: #d8c6a6; }
+  .art-tzg-char {
+    position: relative; z-index: 1; font-family: "KaiTi", "STKaiti", serif;
+    font-size: 28pt; font-weight: 700; color: #543419; line-height: 1;
+  }
+  .art-seal {
+    position: absolute; right: 4px; bottom: 4px; z-index: 2;
+    width: 15px; height: 15px; border-radius: 3px; background: rgba(209, 77, 58, 0.86);
+    color: #fff; font-family: "KaiTi", "STKaiti", serif; font-size: 9px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .art-blank-tip { position: relative; z-index: 1; font-size: 8pt; color: #aa9375; }
+  .art-cap { text-align: center; line-height: 1.25; }
+  .art-lbl { display: block; font-size: 9pt; font-weight: 800; color: #4a3019; }
+  .art-meta { display: block; font-size: 7.2pt; color: #856d53; }
+
+  .two-col {
+    display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 2.8mm;
+  }
+  .books-wrap { display: flex; flex-wrap: wrap; gap: 1.6mm; }
+  .book-pill {
+    border: 1px solid #d9c6a3; background: #fffcf4; border-radius: 7px;
+    padding: 1.1mm 2.2mm; display: inline-flex; align-items: center; gap: 1.4mm;
+    font-size: 8pt;
+  }
+  .book-pill--voiced { background: #eef9f2; border-color: #8ccca7; }
+  .bp-title { font-weight: 700; color: #472f1a; }
+  .bp-tag {
+    font-size: 6.9pt; padding: 0.2mm 1.3mm; border-radius: 999px;
+    background: #fff; border: 0.8px solid #d5c19c; color: #6e553b;
+  }
+  .book-pill--voiced .bp-tag { border-color: #7cc09a; color: #246847; font-weight: 700; }
+  .empty-note { font-size: 8pt; color: #8c7459; line-height: 1.5; padding: 1mm 0; }
+
+  .season-list { display: flex; flex-direction: column; gap: 1.3mm; }
+  .season-row {
+    display: flex; align-items: center; gap: 2mm; font-size: 8pt;
+    border: 1px solid #e8dac0; border-radius: 7px; padding: 1mm 2mm; background: #fcfaf4;
+  }
+  .season-row--lit { background: #fff7e6; border-color: #e2bd78; }
+  .sr-badge {
+    font-weight: 800; font-size: 7.6pt; padding: 0.3mm 1.6mm; border-radius: 999px;
+    background: #efe3cc; color: #6e5335; flex-shrink: 0;
+  }
+  .season-row--lit .sr-badge { background: #f3cf68; color: #4b3116; }
+  .sr-txt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #4b331d; }
+  .sr-cnt { font-size: 7.4pt; color: #7c654b; font-weight: 700; flex-shrink: 0; }
+
+  .note-box {
+    border: 1.3px dashed #cba46e; border-radius: 10px; background: #fffdf6;
+    padding: 2.5mm 3.4mm; display: flex; flex-direction: column; gap: 2.2mm;
+  }
+  .note-hd { font-size: 9.2pt; font-weight: 800; color: #54371c; }
+  .note-line { border-bottom: 1px solid #dfc9a4; height: 5.8mm; }
+  .note-sign {
+    display: flex; justify-content: space-between; font-size: 8pt; color: #866e53; margin-top: 0.4mm;
+  }
+
+  .ftr {
+    margin-top: auto; padding-top: 1.8mm; border-top: 1px dashed #d8be98;
+    display: flex; justify-content: space-between; align-items: center; gap: 4mm;
+    font-size: 7.8pt; color: #8b7156; white-space: nowrap;
+  }
+  .toolbar {
+    text-align: center; padding: 10px 0 6px;
+    font-size: 12px; color: #6b533b;
+  }
+  .toolbar button {
+    padding: 6px 18px; border-radius: 999px; border: 1.5px solid #488251;
+    background: #93cf9b; color: #2b2116; font-weight: 700; cursor: pointer; margin-right: 10px;
+  }
+  @media print { .toolbar { display: none; } .page { border-color: #c8a26a; } }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <button onclick="window.print()">立即打印 / 另存为 PDF</button>
+    <span>建议选择 A4 竖版 · 缩放 100% · 勾选「背景图形」效果更佳</span>
+  </div>
+  <div class="page">
+    <div class="masthead">
+      <div class="mast-left">
+        <h1>${o(e)} · 童年成长纪念册</h1>
+        <p class="sub">魔法树屋成长博物馆家庭季刊 · 用亲手真迹、原声绘本与科学图谱留住 3~7 岁珍贵童年</p>
+      </div>
+      <div class="mast-right">
+        <div class="kid-chip">
+          <div class="kname">${o(h)}</div>
+          <div class="kmeta">${o(g.shortLabel)} · ${o(_)}</div>
+        </div>
+        <div class="stamp">树屋<br />珍藏</div>
+      </div>
+    </div>
+
+    <div class="kpi-strip">
+      <div class="kpi-box">
+        <div class="kpi-val">${v.overallScore}%</div>
+        <div class="kpi-lbl">能力图谱综合准备度</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-val">${w}/${n.length} 册</div>
+        <div class="kpi-lbl">已读绘本（含 ${T} 段原声）</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-val">${u.hanziKnown?.length??0} 字</div>
+        <div class="kpi-lbl">认识汉字 · 已描红 ${u.hanziWritten?.length??0} 字</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-val">${u.dailyStreak??0} 天</div>
+        <div class="kpi-lbl">温和坚持 · 累计 ${u.stars??0} ★</div>
+      </div>
+    </div>
+
+    <section class="sec">
+      <div class="sec-hd">
+        <span class="sec-title">一、幼小衔接四大准备 · 能力图谱全景（对标教育部《3~6 岁学习与发展指南》）</span>
+        <span class="sec-badge">当前班型稳固 ${v.solidFocusCount}/${v.totalFocusCount} 节点</span>
+      </div>
+      <div class="pillar-grid">${y}</div>
+      <div class="focus-note">
+        <b>亮眼优势：</b>${o(b.join(`、`)||`好奇心满满，正在快乐启蒙中`)}。
+        <b>下阶段温柔陪伴建议：</b>优先陪孩子多玩「${o(x.title)}」（${o(x.guideRef)}），每天 5~10 分钟游戏化浸润最有效。
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-hd">
+        <span class="sec-title">二、小小书法画廊 · 宝贝亲手笔迹真迹展</span>
+        <span class="sec-badge">本地永久收录 ${f.length} 幅真迹</span>
+      </div>
+      <div class="art-grid">${S.join(``)}</div>
+    </section>
+
+    <div class="two-col">
+      <section class="sec">
+        <div class="sec-hd">
+          <span class="sec-title">三、有声绘本木书架</span>
+          <span class="sec-badge">${T} 段童声</span>
+        </div>
+        <div class="books-wrap">${D}</div>
+      </section>
+      <section class="sec">
+        <div class="sec-hd">
+          <span class="sec-title">四、点亮的四季诗窗</span>
+          <span class="sec-badge">已点亮 ${k}/4 扇</span>
+        </div>
+        <div class="season-list">${A}</div>
+      </section>
+    </div>
+
+    <div class="note-box">
+      <div class="note-hd">五、爸爸妈妈的暖心寄语（打印后手写留念，珍藏进宝贝成长档案袋）</div>
+      <div class="note-line"></div>
+      <div class="note-line"></div>
+      <div class="note-sign">
+        <span>小鹿呦呦陪伴见证 · 保护好奇心，慢慢长大</span>
+        <span>爸爸 / 妈妈签名：________________ &nbsp; 日期：____ 年 __ 月 __ 日</span>
+      </div>
+    </div>
+
+    <div class="ftr">
+      <span>${o(e)}（mgis.top）· 100% 本地隐私零上传生成</span>
+      <span>线上 10 分钟启发兴趣 · 线下 20 分钟温暖陪伴</span>
+    </div>
+  </div>
+  ${m?`<script>window.addEventListener('load', () => setTimeout(() => window.print(), 260))<\\/script>`:``}
+</body>
+</html>`}function u(e,t){let n=window.open(``,`_blank`,`width=900,height=1140`);if(n)return n.document.open(),n.document.write(e),n.document.close(),`window`;let r=document.createElement(`iframe`);r.setAttribute(`aria-hidden`,`true`),r.style.cssText=`position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden;`,document.body.appendChild(r);let i=r.contentDocument,a=r.contentWindow;return!i||!a?(r.remove(),`failed`):(i.open(),i.write(t),i.close(),a.addEventListener(`afterprint`,()=>{window.setTimeout(()=>r.remove(),500)},{once:!0}),window.setTimeout(()=>{try{a.focus(),a.print()}catch{}window.setTimeout(()=>r.remove(),3e4)},200),`iframe`)}export{l as buildGrowthKeepsakeHtml,u as openGrowthKeepsakePrint};
