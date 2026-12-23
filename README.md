@@ -1,2 +1,0 @@
-# mimingung.github.io
-demo
