@@ -1,1 +1,0 @@
-.dec-bloom-petal[data-v-d9321f62]{filter:drop-shadow(0 2px 4px #fffc);font-size:20px;animation:1.5s ease-out forwards decPetalFloat-d9321f62;position:absolute}@keyframes decPetalFloat-d9321f62{0%{opacity:0;transform:translateY(10px)scale(.4)rotate(0)}30%{opacity:1;transform:translateY(-4px)scale(1.1)rotate(24deg)}to{opacity:0;transform:translateY(-34px)scale(.95)rotate(85deg)}}
